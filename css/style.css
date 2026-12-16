@@ -1,0 +1,641 @@
+
+/* CONFIGURACIÓN GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #080e23;
+}
+
+/* PANTALLA PRINCIPAL */
+.portada {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+
+    background:
+        linear-gradient(
+            rgba(7, 17, 36, 0.48),
+            rgba(7, 17, 36, 0.72)
+        ),
+        url("../assets/img/fondo-navidad.jpg")
+        center / cover no-repeat;
+
+    background-color: #101d35;
+}
+
+/* CENTRAR LA PORTADA INICIAL */
+.portada:not(.modo-arbol) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CONTENIDO */
+.bienvenida {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 25px;
+    max-width: 700px;
+    animation: aparecer 2s ease;
+}
+
+.subtitulo {
+    color: #d9bb7a;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    color: #fff8e9;
+    font-size: clamp(38px, 7vw, 76px);
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+h2 {
+    color: #d9bb7a;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.mensaje {
+    color: #e2e7ef;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+/* BOTÓN INICIAL */
+#btnInicio {
+    padding: 17px 38px;
+    border: 1px solid #d9bb7a;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #b18b47, #e3cb91);
+    color: #14213b;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+#btnInicio:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #d9bb7a99;
+}
+
+/* INDICADOR MUSICAL */
+.indicador {
+    color: #d9bb7a;
+    font-size: 13px;
+    margin-top: 28px;
+}
+
+/* NIEVE */
+#snow-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    opacity: 0.8;
+    animation: caer linear infinite;
+    text-shadow: 0 0 8px white;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* CONTROL DE MÚSICA */
+.control-musica {
+    position: fixed;
+    z-index: 100;
+    right: 25px;
+    bottom: 25px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #d9bb7a;
+    background: #14213b;
+    color: #e3cb91;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/* ANIMACIÓN DE ENTRADA */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   SEGUNDA ESCENA: ÁRBOL MÁGICO
+================================= */
+
+.portada.modo-arbol {
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            rgba(3, 10, 30, 0.25),
+            rgba(3, 10, 30, 0.35)
+        ),
+        url("../assets/img/bosque-navidad.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.escena-arbol {
+    position: relative;
+    min-height: 100vh;
+    padding: 55px 20px 40px;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+.estrellas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 70% 20%, #f8df9a, transparent),
+        radial-gradient(2px 2px at 40% 70%, white, transparent),
+        radial-gradient(2px 2px at 85% 65%, white, transparent);
+    background-size: 220px 220px;
+    animation: brilloEstrellas 5s ease-in-out infinite alternate;
+}
+
+@keyframes brilloEstrellas {
+    from {
+        opacity: 0.35;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.contenido-arbol {
+    position: relative;
+    z-index: 2;
+}
+
+.subtitulo-arbol {
+    color: #e3cb91;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.contenido-arbol h1 {
+    color: #fff5dc;
+    font-size: clamp(28px, 5vw, 45px);
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+/* ÁRBOL PROVISIONAL */
+.arbol-magico {
+    position: relative;
+    width: 300px;
+    height: 390px;
+    margin: 20px auto;
+    animation: flotarArbol 4s ease-in-out infinite;
+}
+
+.copa-arbol {
+    position: absolute;
+    left: 10px;
+    bottom: 45px;
+    width: 0;
+    height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-bottom: 310px solid #17694f;
+    filter: drop-shadow(0 0 18px #4ac69a55);
+}
+
+.tronco-arbol {
+    position: absolute;
+    width: 45px;
+    height: 65px;
+    background: #70452c;
+    bottom: 0;
+    left: 127px;
+    border-radius: 5px;
+}
+
+.estrella-punta {
+    position: absolute;
+    top: 0;
+    left: 125px;
+    z-index: 2;
+    color: #ffe5a0;
+    font-size: 48px;
+    text-shadow: 0 0 20px #ffd76a;
+    animation: brilloEstrella 2s ease-in-out infinite alternate;
+}
+
+@keyframes brilloEstrella {
+    from {
+        transform: scale(1);
+        text-shadow: 0 0 10px #ffd76a;
+    }
+
+    to {
+        transform: scale(1.2);
+        text-shadow: 0 0 30px #ffd76a;
+    }
+}
+
+@keyframes flotarArbol {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* REGALOS */
+.regalos {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: -10px;
+}
+
+.regalo {
+    font-size: 45px;
+    animation: aparecer 2s ease;
+}
+
+.mensaje-arbol {
+    color: #e6eaf5;
+    font-size: 16px;
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+/* CONTINUAR A LA CARTA */
+.continuar-carta {
+    position: relative;
+    z-index: 2;
+    margin-top: 45px;
+    padding-bottom: 20px;
+}
+
+.continuar-carta p {
+    color: #e3cb91;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+#btnCarta {
+    padding: 15px 32px;
+    border: 1px solid #d9bb7a;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #b18b47, #e3cb91);
+    color: #14213b;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+#btnCarta:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #d9bb7a99;
+}
+
+/* OCULTAR ELEMENTOS */
+[hidden] {
+    display: none !important;
+}
+
+/* DISEÑO RESPONSIVE */
+@media (max-width: 600px) {
+    .subtitulo {
+        letter-spacing: 3px;
+        font-size: 10px;
+    }
+
+    .mensaje {
+        font-size: 14px;
+    }
+
+    #btnInicio {
+        padding: 15px 25px;
+    }
+
+    .arbol-magico {
+        transform: scale(0.85);
+        transform-origin: top center;
+        margin-bottom: -35px;
+    }
+}
+
+/* CANVAS DEL ÁRBOL ANIMADO */
+.arbol-magico {
+    width: min(100%, 380px);
+    height: 440px;
+    margin: 20px auto;
+}
+
+#arbolCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* =================================
+   TERCERA ESCENA: CARTA PARA JIMENA
+================================= */
+
+.escena-carta {
+    min-height: 100vh;
+    width: 100%;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    overflow: hidden;
+    color: #fff;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(35, 55, 91, 0.95),
+            rgba(5, 12, 30, 0.98)
+        );
+}
+
+/* SOBRE DORADO */
+
+.sobre-contenedor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    text-align: center;
+    animation: aparecerSobre 1.2s ease;
+}
+
+.sobre {
+    position: relative;
+    width: min(340px, 80vw);
+    height: 220px;
+    margin: 15px auto;
+    background: linear-gradient(
+        135deg,
+        #f9e6a5,
+        #c99b3b,
+        #f4d77f
+    );
+    border: 2px solid #f8df9a;
+    border-radius: 8px;
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(230, 190, 100, 0.25);
+    perspective: 1000px;
+}
+
+.sobre-base {
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    background: linear-gradient(
+        145deg,
+        #f8e4a1,
+        #d4a94f
+    );
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+.sobre-tapa {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        #fff0bd,
+        #d9ad52
+    );
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 62%
+    );
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 2;
+}
+
+.sello {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        #a51e35,
+        #e64b5e
+    );
+    border: 2px solid #ffdca0;
+    color: #fff0cf;
+    font-size: 32px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 3;
+    transition: opacity 0.5s ease;
+}
+
+.sobre-contenedor.abierto .sobre-tapa {
+    transform: rotateX(180deg);
+}
+
+.sobre-contenedor.abierto .sello {
+    opacity: 0;
+}
+
+.texto-sobre {
+    color: #f7dfaa;
+    font-size: 18px;
+    letter-spacing: 1px;
+    font-style: italic;
+}
+
+#btnAbrirCarta {
+    padding: 13px 28px;
+    border: 1px solid #f3d58c;
+    border-radius: 30px;
+    background: linear-gradient(
+        135deg,
+        #d9b45e,
+        #f5df9e
+    );
+    color: #17213b;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 20px rgba(220, 180, 90, 0.2);
+}
+
+#btnAbrirCarta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(220, 180, 90, 0.4);
+}
+
+/* CARTA COLOR MARFIL */
+
+.carta {
+    width: min(700px, 95%);
+    max-height: 82vh;
+    overflow-y: auto;
+    padding: clamp(25px, 5vw, 50px);
+    background: linear-gradient(
+        145deg,
+        #fffdf5,
+        #f8edd8
+    );
+    color: #59452e;
+    border: 3px double #c5a45e;
+    border-radius: 5px;
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(230, 190, 100, 0.15);
+    animation: aparecerCarta 1s ease;
+}
+
+.decoracion-carta {
+    text-align: center;
+    color: #b18a42;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.carta h2 {
+    text-align: center;
+    color: #8c6832;
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 5vw, 34px);
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.contenido-carta {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+.contenido-carta p {
+    margin-bottom: 17px;
+}
+
+.firma-carta {
+    margin-top: 25px;
+    text-align: right;
+    color: #8c6832;
+    font-family: Georgia, serif;
+    font-style: italic;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.firma-carta strong {
+    font-size: 21px;
+}
+
+/* ANIMACIONES */
+
+@keyframes aparecerSobre {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aparecerCarta {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* DISEÑO PARA CELULARES */
+
+@media (max-width: 600px) {
+    .escena-carta {
+        padding: 35px 15px;
+    }
+
+    .sobre {
+        height: 190px;
+    }
+
+    .contenido-carta {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+}

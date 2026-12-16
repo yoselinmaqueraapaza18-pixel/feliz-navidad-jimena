@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Navidad, Jimena</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Fondo y ambiente -->
+    <main class="portada">
+
+        <!-- Copos de nieve -->
+        <div id="snow-container"></div>
+
+        <!-- Contenido central -->
+        <section class="bienvenida">
+            <p class="subtitulo">✧ FELIZ NAVIDAD ✧</p>
+
+            <h1>Merry Christmas</h1>
+            <h2>Jimena ♡</h2>
+
+            <p class="mensaje">
+                Hay pequeños detalles que hacen
+                especial la Navidad...
+            </p>
+
+            <button id="btnInicio">
+                ABRIR SORPRESA ✨
+            </button>
+
+            <p class="indicador">♫ Una melodía para esta noche</p>
+        </section>
+
+        <!-- Reproductor musical -->
+        <audio id="musica" loop>
+            <source src="assets/audio/navidad.mp3" type="audio/mpeg">
+        </audio>
+
+        <button id="controlMusica" class="control-musica"
+                aria-label="Pausar música" hidden>
+            ♫
+        </button>
+        <!-- SEGUNDA ESCENA: ÁRBOL MÁGICO -->
+<section id="escenaArbol" class="escena-arbol" hidden>
+
+    <div class="estrellas"></div>
+
+    <div class="contenido-arbol">
+        <p class="subtitulo-arbol">
+            A MAGICAL CHRISTMAS NIGHT
+        </p>
+
+        <h1>Un deseo para ti, Jimena ✨</h1>
+
+        <div class="arbol-magico">
+    <canvas
+        id="arbolCanvas"
+        width="600"
+        height="700"
+        aria-label="Árbol de Navidad mágico animado">
+    </canvas>
+    </div>
+
+        <div class="regalos">
+            <div class="regalo">🎁</div>
+            <div class="regalo">🎀</div>
+            <div class="regalo">🎁</div>
+        </div>
+
+        <p class="mensaje-arbol">
+            Que la magia de la Navidad ilumine tus sueños.
+        </p>
+    </div>
+
+    <div class="continuar-carta">
+        <p>Hay algo más que quiero compartir contigo...</p>
+        <button id="btnCarta">
+            LEER MI CARTA ♡
+        </button>
+    </div>
+
+</section>
+
+<!-- TERCERA ESCENA: CARTA PARA JIMENA -->
+<section id="escenaCarta" class="escena-carta" hidden>
+
+    <div class="sobre-contenedor" id="sobreContenedor">
+
+        <div class="sobre">
+            <div class="sobre-base"></div>
+            <div class="sobre-tapa"></div>
+            <div class="sello">♡</div>
+        </div>
+
+        <p class="texto-sobre">Un pequeño regalo para ti, Jimena</p>
+
+        <button id="btnAbrirCarta">
+            ABRIR MI CARTA 💌
+        </button>
+
+    </div>
+
+    <article id="carta" class="carta" hidden>
+        <p class="decoracion-carta">✧ FELIZ NAVIDAD ✧</p>
+        <h2>Para Jimena ♡</h2>
+
+        <div class="contenido-carta">
+            <p>Querida Jimena:</p>
+
+            <p>¡Feliz Navidad! 🎄✨</p>
+
+            <p>
+                Quería aprovechar esta fecha tan especial para regalarte
+                algo diferente. Tal vez no sea un regalo enorme ni algo
+                que puedas envolver con un lazo, pero está hecho con
+                mucho cariño y pensando especialmente en ti.
+            </p>
+
+            <p>
+                Espero que esta Navidad esté llena de alegría,
+                tranquilidad, momentos inolvidables y muchas razones
+                para sonreír.
+            </p>
+
+            <p>
+                Nunca te falten motivos para perseguir tus sueños,
+                fuerzas para superar los días difíciles y personas
+                que te recuerden lo valiosa que eres.
+            </p>
+
+            <p>
+                Gracias por formar parte de mi vida y por los momentos
+                compartidos. Te deseo lo mejor, hoy y siempre.
+            </p>
+
+            <p>
+                Que la magia de esta Navidad ilumine tu camino y que
+                el próximo año esté lleno de aventuras, risas,
+                logros y muchísimas cosas bonitas.
+            </p>
+        </div>
+
+        <p class="firma-carta">
+            Con mucho cariño,<br>
+            <strong>Yoselin 💗</strong>
+        </p>
+    </article>
+
+</section>
+
+</main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
